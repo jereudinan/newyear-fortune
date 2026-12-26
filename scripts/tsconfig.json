@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "../.tmp/check",
+    "rootDir": "..",
+    "noEmit": false,
+    "incremental": false
+  },
+  "include": ["balance.ts", "score.test.ts"]
+}

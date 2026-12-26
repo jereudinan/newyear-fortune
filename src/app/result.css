@@ -1,0 +1,48 @@
+.result {
+  display: grid;
+  align-items: start;
+  gap: 38px;
+  width: min(89%, 500px);
+  margin: 36px auto 72px;
+}
+#result-card {
+  container-type: inline-size;
+  width: min(100%, 360px);
+  justify-self: center;
+  aspect-ratio: 9/16;
+  background: #fffaed;
+  padding: 10px;
+  border: 2px solid #b7402e;
+  border-radius: 20px;
+  box-shadow: 0 10px 32px #69331113;
+  text-align: center;
+}
+.card-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 100%;
+  border: 1px solid #dca65b;
+  border-radius: 11px;
+}
+.card-logo { display: flex; align-items: center; gap: .6em; font: 800 4.6cqw var(--serif); }
+.card-frame .sheep { width: 94%; height: auto; }
+.card-frame h1 { font-size: 6.3cqw; }
+.card-frame h1 span { display: block; font-size: 10cqw; color: var(--red); margin-bottom: 3cqw; }
+.card-frame li { padding: 1.4cqw 3.2cqw; border-radius: 99px; color: #9d3723; font-size: 4cqw; background: #f9e8d1; font-weight: 650; }
+.card-zodiac { min-height: 1.5em; font-size: 4.6cqw; color: var(--muted); }
+.card-domain { font: 3.8cqw Georgia, serif; color: #835a3b; letter-spacing: .04em; max-width: 92%; }
+.details { line-height: 1.8; color: #4a342a; }
+.details p + p { margin-top: 10px; }
+.details dl { display: grid; grid-template-columns: auto 1fr; gap: 14px; border-block: 1px solid var(--line); margin: 24px 0; padding: 24px 0; }
+.details dt { font-weight: 750; color: #a62d1f; }
+.share { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 32px; text-align: center; }
+.share button { min-height: 52px; }
+.share .primary { margin-bottom: 7px; font-size: 18px; }
+.share .back { display: grid; place-items: center; min-height: 44px; margin: 0; }
+.share p { font-size: 14px; color: var(--muted); }
+@media (min-width: 860px) {
+  .result { width: min(89%, 960px); margin-block: 64px 100px; grid-template-columns: 38% 1fr; gap: min(6vw, 72px); }
+  .details { font-size: 17px; }
+}
