@@ -1,10 +1,10 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { homeTitle, homeDescription, pageMetadata } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./result.css";
 
-export const metadata = pageMetadata(homeTitle, homeDescription, "/");
+export const metadata = { metadataBase: siteUrl };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

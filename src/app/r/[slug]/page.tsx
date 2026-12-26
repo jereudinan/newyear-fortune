@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
+import { JsonLd } from "@/components/JsonLd";
 import { ResultCard } from "@/components/ResultCard";
 import { ShareButtons } from "@/components/ShareButtons";
 import { results } from "@/data/results";
-import { typeOrder } from "@/lib/types";
-import { pageMetadata, siteName } from "@/lib/site";
+import { typeOrder, type Fortune } from "@/lib/types";
+import { pageMetadata, siteName, siteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -21,18 +22,43 @@ async function getResult(params: Props["params"]) {
   return results[type];
 }
 
+function resultTitle(r: Fortune) {
+  return `${r.name}형 · ${r.title} | ${siteName}`;
+}
+
 export async function generateMetadata({ params }: Props) {
   const r = await getResult(params);
-  return pageMetadata(`2027년 ${r.title} · ${r.name} — ${siteName}`,
-    r.description[0], `/r/${r.slug}/`, r.slug);
+  return pageMetadata(resultTitle(r), r.description[0], `/r/${r.slug}/`, r.slug);
 }
 
 export default async function ResultPage({ params }: Props) {
   const result = await getResult(params);
   const match = results[result.match];
+  const url = new URL(`/r/${result.slug}/`, siteUrl).href;
   return (
     <>
+      <JsonLd data={{
+        "@type": "WebPage",
+        name: resultTitle(result),
+        url,
+        inLanguage: "ko",
+        description: result.description[0],
+        image: new URL(`/og/${result.slug}.png`, siteUrl).href,
+        isPartOf: { "@id": siteUrl.href + "#website" },
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: siteName, item: siteUrl.href },
+            { "@type": "ListItem", position: 2, name: `${result.name}형`, item: url },
+          ],
+        },
+      }} />
       <AdSlot id="ad-result-top" />
+      <nav aria-label="현재 위치" className="breadcrumbs flex items-center gap-2">
+        <a href="/">{siteName}</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{result.name}형</span>
+      </nav>
       <article className="result">
         <ResultCard result={result} />
         <div className="details">

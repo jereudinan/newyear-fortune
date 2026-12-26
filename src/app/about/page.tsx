@@ -1,6 +1,7 @@
-import { homeDescription, pageMetadata, siteName } from "@/lib/site";
+import { pageMetadata, siteName } from "@/lib/site";
 
-export const metadata = pageMetadata(`테스트 소개 — ${siteName}`, homeDescription, "/about/");
+export const metadata = pageMetadata(`테스트 소개 — ${siteName}`,
+  "2027 신년운세 테스트의 12문항으로 8가지 유형을 정하는 방법과 동점 처리 기준, 띠 선택이 결과에 미치는 영향을 알아보세요.", "/about/");
 
 export default function About() {
   return (

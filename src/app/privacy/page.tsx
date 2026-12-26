@@ -1,6 +1,7 @@
 import { pageMetadata, siteName } from "@/lib/site";
 
-export const metadata = pageMetadata(`개인정보처리방침 — ${siteName}`, "개인정보와 테스트 진행 상태 처리 안내", "/privacy/");
+export const metadata = pageMetadata(`개인정보처리방침 — ${siteName}`,
+  "2027 신년운세 테스트의 개인정보 미수집 방침, 브라우저의 진행 상태 보관과 삭제, 결과 링크에 포함되는 띠 정보를 확인하세요.", "/privacy/");
 
 export default function Privacy() {
   return (

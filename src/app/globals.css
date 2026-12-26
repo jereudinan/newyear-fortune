@@ -111,8 +111,11 @@ nav a:hover, summary:hover, .back:hover { color: var(--red); }
 }
 .ornament::after { transform: scaleX(-1); }
 .intro strong { color: var(--red); font-weight: 850; }
-.faq, .article { width: min(89%, 704px); margin: 64px auto 80px; }
-.faq h2, .article h1 { font-size: 26px; text-align: center; margin-bottom: 26px; }
+.faq, .article, .type-directory { width: min(89%, 704px); margin: 64px auto 80px; }
+.faq h2, .article h1, .type-directory h2 { font-size: 26px; text-align: center; margin-bottom: 26px; }
+.type-directory a { display: grid; place-items: center; gap: 3px; padding: 14px 4px; }
+.type-directory a span:first-child { font-size: 26px; }
+.type-directory a span:last-child { font-size: 13px; color: var(--muted); font-weight: 500; }
 details { border-bottom: 1px solid var(--line); }
 details:first-of-type { border-top: 1px solid var(--line); }
 summary { list-style: none; display: flex; align-items: center; gap: 12px; font-weight: 650; padding: 19px 4px; font-size: 15px; }
@@ -179,8 +182,8 @@ details p, .article p { color: var(--muted); line-height: 1.85; padding: 0 4px 2
   .start { height: 64px; font-size: 22px; }
   .intro { font-size: 19px; }
   .ornament { margin-bottom: 21px; font-size: 27px; }
-  .faq { margin-block: 88px 118px; }
-  .faq h2, .article h1 { font-size: 32px; margin-bottom: 38px; }
+  .faq, .type-directory { margin-block: 88px; }
+  .faq h2, .article h1, .type-directory h2 { font-size: 32px; margin-bottom: 38px; }
   summary { font-size: 18px; padding: 22px 8px; }
   .option { font-size: 18px; padding: 18px 22px; }
   .animal { font-size: 16px; padding: 14px 0; }

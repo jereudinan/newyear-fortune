@@ -1,3 +1,7 @@
+import { siteName } from "@/lib/site";
+
+export const metadata = { title: `페이지를 찾을 수 없어요 | ${siteName}` };
+
 export default function NotFound() {
   return (
     <section className="article text-center">

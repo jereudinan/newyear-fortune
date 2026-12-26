@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-[http://localhost:3000](http://localhost:3000)에서 확인합니다. 기본 주소를 바꾸려면 프로젝트 루트의 `.env.local`에 `NEXT_PUBLIC_SITE_URL=https://your-project.pages.dev`처럼 실제 사이트 주소를 지정합니다.
+[http://localhost:3000](http://localhost:3000)에서 확인합니다. 개발 서버의 기본 주소는 localhost이며 정적 빌드의 기본 주소는 [https://newyear-fortune.pages.dev/](https://newyear-fortune.pages.dev/)입니다.
 
 ## 빌드와 검증
 
@@ -33,11 +33,20 @@ npx tsc --noEmit
 | 빌드 명령 | `npm run build` |
 | 출력 디렉터리 | `out` |
 | 환경 변수 | `NODE_VERSION=20` |
-| 공개 주소 | `NEXT_PUBLIC_SITE_URL=https://your-project.pages.dev` |
+| 공개 주소 (선택) | `NEXT_PUBLIC_SITE_URL=https://newyear-fortune.pages.dev` |
 
-`NEXT_PUBLIC_SITE_URL`에 프로토콜을 포함한 실제 배포 주소를 설정한 뒤 빌드하세요. 미설정 시 기본값은 `http://localhost:3000`입니다. canonical, 사이트맵, robots, OG 이미지 URL, 결과 카드의 도메인에 반영됩니다. 직접 업로드할 때도 주소를 설정하고 다시 빌드한 `out/`의 내용을 사용합니다. Cloudflare Pages Functions나 별도 서버가 필요하지 않습니다.
+현재 도메인을 유지하면 공개 주소를 따로 지정할 필요가 없습니다. 도메인 변경 시 Cloudflare Pages의 프로덕션 빌드 환경 변수 `NEXT_PUBLIC_SITE_URL`에 경로 없는 HTTPS 주소를 지정하고 다시 빌드하세요. 대표 URL, 사이트맵, robots.txt, 공유 이미지와 결과 카드에 함께 반영됩니다. 정적 빌드에서 localhost를 지정하면 운영 기본 주소를 사용합니다.
 
 배포 전에 `src/app/contact/page.tsx`와 `src/app/privacy/page.tsx`의 `hello@example.com`을 운영자 이메일로 교체하세요. 광고 자리는 비어 있습니다.
+
+## 검색엔진 등록과 확인
+
+1. [Google Search Console](https://search.google.com/search-console)에서 URL 접두어 속성으로, [네이버 서치어드바이저](https://searchadvisor.naver.com/)에서 사이트로 `https://newyear-fortune.pages.dev/`를 등록합니다.
+2. HTML 태그 소유 확인을 선택했다면 각 태그의 `content` 값만 Cloudflare Pages 프로덕션 환경 변수에 입력합니다. Google은 `GOOGLE_SITE_VERIFICATION`, 네이버는 `NAVER_SITE_VERIFICATION`입니다. 값이 있는 경우에만 홈페이지 HTML에 해당 태그를 생성합니다.
+3. 변경 사항을 배포한 뒤 각 서비스에서 소유 확인을 완료하고 [사이트맵](https://newyear-fortune.pages.dev/sitemap.xml)을 제출합니다. [robots.txt](https://newyear-fortune.pages.dev/robots.txt)에서도 같은 사이트맵 주소를 확인할 수 있습니다.
+4. URL 검사에서 홈과 결과 페이지 하나를 확인합니다. 띠를 포함한 공유 주소도 대표 URL은 쿼리 없는 유형 주소입니다. 예를 들어 `/r/guin/?z=양`의 대표 주소는 `https://newyear-fortune.pages.dev/r/guin/`입니다.
+
+`npm run build`가 끝나면 `scripts/check-seo.mjs`가 자동으로 공개 페이지 13개의 대표 URL, 제목·설명 중복, 공유 이미지, 홈페이지의 유형별 링크, 구조화 데이터, 404 색인 제외를 검사합니다. 이미 생성한 파일은 `npm run postbuild`로 다시 검사할 수 있습니다.
 
 ## 데이터와 채점
 

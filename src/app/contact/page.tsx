@@ -1,6 +1,7 @@
 import { pageMetadata, siteName } from "@/lib/site";
 
-export const metadata = pageMetadata(`문의 — ${siteName}`, "테스트 관련 문의 이메일", "/contact/");
+export const metadata = pageMetadata(`문의 — ${siteName}`,
+  "2027 신년운세 테스트 이용 중 발견한 오류를 제보하거나 의견을 보낼 수 있는 이메일 안내입니다.", "/contact/");
 
 export default function Contact() {
   return (

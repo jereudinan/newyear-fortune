@@ -1,9 +1,16 @@
+.breadcrumbs {
+  width: min(89%, 500px);
+  margin: 12px auto 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.breadcrumbs a { font-size: inherit; }
 .result {
   display: grid;
   align-items: start;
   gap: 38px;
   width: min(89%, 500px);
-  margin: 36px auto 72px;
+  margin: 12px auto 72px;
 }
 #result-card {
   container-type: inline-size;
@@ -43,6 +50,7 @@
 .share .back { display: grid; place-items: center; min-height: 44px; margin: 0; }
 .share p { font-size: 14px; color: var(--muted); }
 @media (min-width: 860px) {
-  .result { width: min(89%, 960px); margin-block: 64px 100px; grid-template-columns: 38% 1fr; gap: min(6vw, 72px); }
+  .breadcrumbs { width: min(89%, 960px); margin-top: 20px; }
+  .result { width: min(89%, 960px); margin-block: 18px 100px; grid-template-columns: 38% 1fr; gap: min(6vw, 72px); }
   .details { font-size: 17px; }
 }

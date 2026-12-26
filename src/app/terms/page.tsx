@@ -1,6 +1,7 @@
 import { pageMetadata, siteName } from "@/lib/site";
 
-export const metadata = pageMetadata(`이용약관 — ${siteName}`, "테스트 이용 목적과 책임 범위", "/terms/");
+export const metadata = pageMetadata(`이용약관 — ${siteName}`,
+  "오락용으로 제공되는 2027 신년운세 테스트의 이용 목적과 결과 해석 시 유의할 점, 운영자의 책임 범위를 안내합니다.", "/terms/");
 
 export default function Terms() {
   return (

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/check-seo.mjs",
     "typecheck": "tsc --noEmit",
     "test": "tsc -p scripts/tsconfig.json && node --test .tmp/check/scripts/score.test.js",
     "balance": "tsc -p scripts/tsconfig.json && node .tmp/check/scripts/balance.js"

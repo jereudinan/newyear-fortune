@@ -32,7 +32,7 @@ function saveProgress(progress: Progress | null) {
   } catch { /* 브라우저에서 저장을 차단해도 테스트는 계속할 수 있다. */ }
 }
 
-export function TestFlow() {
+export function TestFlow({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [progress, setProgress] = useState<Progress | null>(null);
   const panel = useRef<HTMLElement>(null);
@@ -80,7 +80,12 @@ export function TestFlow() {
         {progress?.step === "quiz" ? `${questions.length}문항 중 ${progress.answers.length + 1}번째 문항`
           : progress ? "띠 선택" : ""}
       </div>
-      {!progress ? <Landing start={() => go({ step: "zodiac" })} /> : (
+      {!progress ? (
+        <>
+          <Landing start={() => go({ step: "zodiac" })} />
+          {children}
+        </>
+      ) : (
         <section className="test-panel" tabIndex={-1} ref={panel}>
           {progress.step === "zodiac"
             ? <ZodiacPicker choose={z => go({ step: "quiz", z, answers: [] })} />
