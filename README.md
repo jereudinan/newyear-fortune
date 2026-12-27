@@ -67,6 +67,8 @@ npx tsc --noEmit
 
 ## 화면 확인
 
+제목과 로고에는 [Black Han Sans](https://github.com/google/fonts/tree/main/ofl/blackhansans), 본문과 버튼에는 [Gmarket Sans](https://corp.gmarket.com/fonts/) Medium 및 Bold를 사용합니다. 글꼴 파일과 사용 허가문은 `public/fonts/`에 있습니다. 외부 폰트 서버 연결이나 추가 설치 없이 정적 파일로 제공됩니다.
+
 모바일 360px에서 시작하기, 띠 선택과 건너뛰기, 12문항, 결과, FAQ와 안내 페이지를 확인합니다. 각 화면의 `document.documentElement.scrollWidth`가 `clientWidth`와 같아야 합니다. Tab과 Enter로 보기와 이전 버튼을 선택할 수 있습니다. 새로고침 후 이어서 응답하고, 결과 화면에서 저장한 PNG가 1080×1920인지 확인합니다.
 
 결과 URL은 `/r/guin/?z=양`과 같은 형식입니다. 띠를 건너뛰면 쿼리 문자열이 없습니다. [일러스트 제작 정보와 프롬프트](docs/illustration.md)를 참고하세요.

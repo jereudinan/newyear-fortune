@@ -8,7 +8,7 @@
 .result {
   display: grid;
   align-items: start;
-  gap: 38px;
+  gap: 54px;
   width: min(89%, 500px);
   margin: 12px auto 72px;
 }
@@ -33,24 +33,25 @@
   border: 1px solid #dca65b;
   border-radius: 11px;
 }
-.card-logo { display: flex; align-items: center; gap: .6em; font: 800 4.6cqw var(--serif); }
+.card-logo { display: flex; align-items: center; gap: .6em; font-size: 5.3cqw; line-height: normal; }
+.card-logo .seal { font-size: 14px; width: 21px; }
 .card-frame .sheep { width: 94%; height: auto; }
-.card-frame h1 { font-size: 6.3cqw; }
-.card-frame h1 span { display: block; font-size: 10cqw; color: var(--red); margin-bottom: 3cqw; }
-.card-frame li { padding: 1.4cqw 3.2cqw; border-radius: 99px; color: #9d3723; font-size: 4cqw; background: #f9e8d1; font-weight: 650; }
-.card-zodiac { min-height: 1.5em; font-size: 4.6cqw; color: var(--muted); }
-.card-domain { font: 3.8cqw Georgia, serif; color: #835a3b; letter-spacing: .04em; max-width: 92%; }
-.details { line-height: 1.8; color: #4a342a; }
+.card-frame h1 { font-size: 7.1cqw; }
+.card-frame h1 span { display: block; font-size: 11cqw; color: var(--red); margin-bottom: .15em; }
+.card-frame li { padding: 1.4cqw 3.2cqw; border-radius: 99px; color: #9d3723; font-size: 3.9cqw; background: #f9e8d1; font-weight: 700; }
+.card-zodiac { min-height: 1.5em; font-size: 4cqw; color: var(--muted); }
+.card-domain { font-size: 3.5cqw; line-height: normal; color: #835a3b; letter-spacing: .04em; max-width: 92%; }
+.details { font-size: 15px; letter-spacing: -.03em; line-height: 1.8; color: #4a342a; }
 .details p + p { margin-top: 10px; }
 .details dl { display: grid; grid-template-columns: auto 1fr; gap: 14px; border-block: 1px solid var(--line); margin: 24px 0; padding: 24px 0; }
-.details dt { font-weight: 750; color: #a62d1f; }
+.details dt { font-weight: 700; color: #a62d1f; }
 .share { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 32px; text-align: center; }
-.share button { min-height: 52px; }
-.share .primary { margin-bottom: 7px; font-size: 18px; }
 .share .back { display: grid; place-items: center; min-height: 44px; margin: 0; }
-.share p { font-size: 14px; color: var(--muted); }
+.share p { font-size: 12px; color: var(--muted); }
 @media (min-width: 860px) {
   .breadcrumbs { width: min(89%, 960px); margin-top: 20px; }
   .result { width: min(89%, 960px); margin-block: 18px 100px; grid-template-columns: 38% 1fr; gap: min(6vw, 72px); }
-  .details { font-size: 17px; }
+}
+@media (min-width: 800px) {
+  .details { font-size: 16px; }
 }
