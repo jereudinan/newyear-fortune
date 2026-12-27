@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-const productionUrl = "https://newyear-fortune.pages.dev/";
+const productionUrl = "https://fortune.rodislab.com/";
+export const contactEmail = "help@rodislab.com";
 
 function getSiteUrl() {
   const override = process.env.NEXT_PUBLIC_SITE_URL?.trim();
