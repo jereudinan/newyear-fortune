@@ -42,7 +42,7 @@ npx tsc --noEmit
 ## 검색엔진 등록과 확인
 
 1. [Google Search Console](https://search.google.com/search-console)에서 URL 접두어 속성으로, [네이버 서치어드바이저](https://searchadvisor.naver.com/)에서 사이트로 `https://fortune.rodislab.com/`을 등록합니다.
-2. HTML 태그 소유 확인을 선택했다면 각 태그의 `content` 값만 Cloudflare Pages 프로덕션 환경 변수에 입력합니다. Google은 `GOOGLE_SITE_VERIFICATION`, 네이버는 `NAVER_SITE_VERIFICATION`입니다. 값이 있는 경우에만 홈페이지 HTML에 해당 태그를 생성합니다.
+2. 네이버 소유 확인 태그는 홈페이지에 기본으로 포함됩니다. 인증값을 교체하려면 Cloudflare Pages 프로덕션 환경 변수 `NAVER_SITE_VERIFICATION`에 새 태그의 `content` 값만 입력합니다. Google에서 HTML 태그 방식을 사용할 때는 `GOOGLE_SITE_VERIFICATION`에 Google 태그의 `content` 값만 입력합니다.
 3. 변경 사항을 배포한 뒤 각 서비스에서 소유 확인을 완료하고 [사이트맵](https://fortune.rodislab.com/sitemap.xml)을 제출합니다. [robots.txt](https://fortune.rodislab.com/robots.txt)에서도 같은 사이트맵 주소를 확인할 수 있습니다.
 4. URL 검사에서 홈과 결과 페이지 하나를 확인합니다. 띠를 포함한 공유 주소도 대표 URL은 쿼리 없는 유형 주소입니다. 예를 들어 `/r/guin/?z=양`의 대표 주소는 `https://fortune.rodislab.com/r/guin/`입니다.
 

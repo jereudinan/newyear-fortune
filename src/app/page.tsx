@@ -6,12 +6,12 @@ import { results } from "@/data/results";
 import { typeOrder } from "@/lib/types";
 import { homeDescription, homeTitle, pageMetadata, siteName, siteUrl } from "@/lib/site";
 
-const naver = process.env.NAVER_SITE_VERIFICATION?.trim();
+const naver = process.env.NAVER_SITE_VERIFICATION?.trim() || "86a4ba7360603001e6f12c3b3a378e41b0295256";
 export const metadata: Metadata = {
   ...pageMetadata(homeTitle, homeDescription, "/"),
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
-    other: naver ? { "naver-site-verification": naver } : undefined,
+    other: { "naver-site-verification": naver },
   },
 };
 
